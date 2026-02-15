@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Services | AdAlchemy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --burnt-orange: #c85a17;
+      --light-orange: #ffb26b;
+      --card-bg: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ff9800; 
+      color: #fff;
+      overflow-x: hidden;
+      overflow-y: auto; 
+      position: relative;
+      padding: 2rem;
+    }
+
+    /* 🔥 Same Background Animation as blog.html */
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      width: 160%;
+      height: 160%;
+      background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(200, 90, 23, 0.15),
+        rgba(255, 178, 107, 0.12),
+        transparent 60%
+      );
+      animation: waveMove 18s linear infinite;
+      transform-origin: center;
+    }
+
+    .wave:nth-child(2) { animation-duration: 26s; opacity: 0.6; transform: rotate(60deg); }
+    .wave:nth-child(3) { animation-duration: 32s; opacity: 0.4; transform: rotate(120deg); }
+
+    @keyframes waveMove {
+      from { transform: translate(-20%, -20%) rotate(0deg); }
+      to { transform: translate(20%, 20%) rotate(360deg); }
+    }
+
+    .glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200, 90, 23, 0.35), transparent 70%);
+      filter: blur(60px);
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+    .glow.one { top: 10%; left: 5%; }
+    .glow.two { bottom: 10%; right: 10%; animation-delay: 3s; }
+
+    @keyframes floatGlow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-60px); }
+    }
+
+    /* ✨ Content Styling */
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    h1 {
+      font-size: 6rem;
+      color: #000000;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .section-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 700px;
+      color: #fff;
+      margin-bottom: 4rem;
+    }
+
+    /* 🛠 Service Grid */
+    .grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      list-style: none;
+      padding-bottom: 5rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 30px;
+      border-radius: 12px;
+      margin: 0 auto 25px;
+    }
+
+    .h3 { margin-bottom: 15px; }
+
+    .card-title {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .card-text {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      h1 { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+  </div>
+
+  <div class="container">
+    <h1>Services We Provide</h1>
+
+    <section class="section service" id="service" aria-label="service">
+      <p class="section-text">
+        Empowering businesses with comprehensive, tailored marketing solutions that drive growth and maximize impact.
+      </p>
+
+      <ul class="grid-list">
+
+        <li>
+          <div class="service-card">
+            <div class="card-icon" style="background-color: #13c4a1">
+              <ion-icon name="chatbox"></ion-icon>
+            </div>
+            <h3 class="h3"><a href="#" class="card-title">SEO Optimization</a></h3>
+            <p class="card-text">
+              Maximize your website's performance and climb the search engine ranks with our comprehensive SEO optimization services.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="service-card">
+            <div class="card-icon" style="background-color: #6610f2">
+              <ion-icon name="desktop"></ion-icon>
+            </div>
+            <h3 class="h3"><a href="#" class="card-title">Digital Marketing</a></h3>
+            <p class="card-text">
+              Transform your online presence with our comprehensive digital marketing strategies across all channels.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="service-card">
+            <div class="card-icon" style="background-color: #ffb700">
+              <ion-icon name="bulb"></ion-icon>
+            </div>
+            <h3 class="h3"><a href="#" class="card-title">Market Research</a></h3>
+            <p class="card-text">
+              Gain valuable insights and strategic direction for your business through our meticulous market research.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="service-card">
+            <div class="card-icon" style="background-color: #fc3549">
+              <ion-icon name="phone-portrait"></ion-icon>
+            </div>
+            <h3 class="h3"><a href="#" class="card-title">Keyword Targeting</a></h3>
+            <p class="card-text">
+              Optimize your content for targeted keywords, boosting your online visibility and engagement.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="service-card">
+            <div class="card-icon" style="background-color: #00d280">
+              <ion-icon name="archive"></ion-icon>
+            </div>
+            <h3 class="h3"><a href="#" class="card-title">Email Marketing</a></h3>
+            <p class="card-text">
+              Engage, inform, and convert with targeted messages delivered straight to your audience's inboxes.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div class="service-card">
+            <div class="card-icon" style="background-color: #ff612f">
+              <ion-icon name="build"></ion-icon>
+            </div>
+            <h3 class="h3"><a href="#" class="card-title">Marketing & Reporting</a></h3>
+            <p class="card-text">
+              Your all-in-one solution for strategic campaigns, insightful analytics & every step of your journey.
+            </p>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

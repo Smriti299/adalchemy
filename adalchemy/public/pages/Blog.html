@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blog | AdAlchemy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --burnt-orange: #c85a17;
+      --light-orange: #ffb26b;
+      --card-bg: rgba(255, 255, 255, 0.1); /* Semi-transparent for glass effect */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ff9800; 
+      color: #fff;
+      /* Changed overflow to allow scrolling for the blog list */
+      overflow-x: hidden;
+      overflow-y: auto; 
+      position: relative;
+      padding: 2rem;
+    }
+
+    /* 🔥 Animated Gradient Waves */
+    .background {
+      position: fixed; /* Keep background fixed while scrolling */
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      width: 160%;
+      height: 160%;
+      background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(200, 90, 23, 0.15),
+        rgba(255, 178, 107, 0.12),
+        transparent 60%
+      );
+      animation: waveMove 18s linear infinite;
+      transform-origin: center;
+    }
+
+    .wave:nth-child(2) { animation-duration: 26s; opacity: 0.6; transform: rotate(60deg); }
+    .wave:nth-child(3) { animation-duration: 32s; opacity: 0.4; transform: rotate(120deg); }
+
+    @keyframes waveMove {
+      from { transform: translate(-20%, -20%) rotate(0deg); }
+      to { transform: translate(20%, 20%) rotate(360deg); }
+    }
+
+    .glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200, 90, 23, 0.35), transparent 70%);
+      filter: blur(60px);
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+    .glow.one { top: 10%; left: 5%; }
+    .glow.two { bottom: 10%; right: 10%; animation-delay: 3s; }
+
+    @keyframes floatGlow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-60px); }
+    }
+
+    /* ✨ Content Styles */
+    h1 {
+      font-size: 6rem;
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+      -webkit-text-fill-color: initial;
+      color: #000000;
+      position: relative; /* Changed from absolute for better flow */
+      margin-bottom: 1rem;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 700px;
+      color: #fff;
+      margin-bottom: 4rem;
+    }
+
+    /* 📝 Blog Section Grid */
+    .section.blog { padding-top: 2rem; }
+    
+    .grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      list-style: none;
+      padding-bottom: 5rem;
+    }
+
+    .blog-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px); /* Glassmorphism */
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .img-holder {
+      aspect-ratio: 860 / 646;
+      overflow: hidden;
+    }
+
+    .img-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-content { padding: 25px; }
+
+    .card-title {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .card-title:hover { color: #000; }
+
+    .section-title { font-size: 2.5rem; margin-bottom: 1rem; color: #000; }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+  </div>
+
+  <div class="container">
+    <h1>Welcome To Our Blogs</h1>
+    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Neque, sint fugit velit voluptates accusantium reprehenderit fugiat! Amet asperiores, voluptatibus iusto, beatae vel reprehenderit est harum laborum dolor doloribus ut libero, consequatur necessitatibus dolorem fugiat corrupti assumenda qui omnis pariatur cupiditate nisi. Voluptatum eveniet debitis ipsa, perferendis tempore dignissimos consequatur aliquid.
+      
+        Numquam sapiente laboriosam alias cum iure quod ex repudiandae, provident dolores non possimus placeat, voluptas dolor, quaerat totam voluptatum veniam ab exercitationem. Fugiat fugit nulla, quas sed dicta delectus magni neque doloribus. Cum iusto repellendus corrupti a. Totam id et numquam non deleniti cumque, blanditiis, sequi necessitatibus, distinctio aut perferendis minus in! Odio delectus maxime beatae consectetur necessitatibus doloremque itaque tenetur. Ratione dolorum aut, quibusdam, autem voluptas consequuntur, laborum deleniti sint quaerat expedita adipisci facilis? Esse nostrum minus consequuntur nemo exercitationem. Vel quos nobis possimus obcaecati perferendis perspiciatis, debitis distinctio fuga in cupiditate velit soluta id quas dicta. Voluptatem, nobis omnis explicabo deserunt deleniti consectetur delectus laudantium officiis quis rerum soluta. 
+        Cum, consectetur! Nobis earum saepe dignissimos pariatur delectus tenetur et, totam odio dolorum iste? Quia aperiam, dolorum eos obcaecati corrupti debitis sequi perspiciatis ea nostrum nisi sit soluta ratione quisquam alias numquam ad iure? Earum, reiciendis? Facere, laudantium neque iusto, provident, minima eveniet recusandae magnam maiores fuga ipsa perferendis unde architecto reiciendis dignissimos fugiat praesentium incidunt. Et voluptatem debitis obcaecati neque laboriosam, iusto a consectetur. Quos mollitia quas maiores architecto ea maxime quibusdam autem qui minima aut ut, reprehenderit magni dignissimos. Quidem reiciendis porro itaque distinctio. Qui, ab eligendi. Placeat nesciunt deleniti quia praesentium, a eum fugit architecto quas dolores ipsam, quos ut quaerat! Commodi, optio nisi id expedita quaerat consequatur ex consectetur nemo perferendis dolore repudiandae sit ratione maiores magni officiis blanditiis sequi omnis corporis unde maxime! Dolorum aut odio quis recusandae soluta cum vitae animi tempore saepe.</p>
+  
+
+    <p class="intro-text">
+      Stay informed and inspired with our weekly updated blogs covering the latest trends, 
+      insights, and strategies in the ever-evolving world of Marketing.
+    </p>
+
+    <section class="section blog" id="blog" aria-label="blog">
+      <h2 class="section-title">Latest Updates</h2>
+
+      <ul class="grid-list">
+        <li>
+          <div class="blog-card">
+            <figure class="img-holder">
+              <img src="../assets/images/blog-1.jpg" alt="UX Designer" class="img-cover">
+            </figure>
+            <div class="card-content">
+              <a href="#" class="card-title">How to Become a Successful Entry Level UX Designer</a>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="blog-card">
+            <figure class="img-holder">
+              <img src="../assets/images/blog-2.jpg" alt="Local SEO" class="img-cover">
+            </figure>
+            <div class="card-content">
+              <a href="#" class="card-title">Local SEO Success: The Year of Everywhere</a>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="blog-card">
+            <figure class="img-holder">
+              <img src="../assets/images/blog-3.jpg" alt="Client Discovery" class="img-cover">
+            </figure>
+            <div class="card-content">
+              <a href="#" class="card-title">The Guide to Running a Client Discovery Process</a>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="blog-card">
+            <figure class="img-holder">
+              <img src="../assets/images/blog-4.jpg" alt="Scope Changes" class="img-cover">
+            </figure>
+            <div class="card-content">
+              <a href="#" class="card-title">3 Ways to Get Client Approval for Scope Changes</a>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="blog-card">
+            <figure class="img-holder">
+              <img src="../assets/images/blog-5.jpg" alt="Creative Agencies" class="img-cover">
+            </figure>
+            <div class="card-content">
+              <a href="#" class="card-title">Top 21 Must-Read Blogs For Creative Agencies</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+</body>
+</html>
